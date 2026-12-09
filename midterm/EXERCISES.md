@@ -142,12 +142,15 @@ _Optional: link to an output file or online result._
 **Reflection**
 
 - **What did you do?**
+
 In Twinmotion, I imported the DSM terrain PNG file using Import > Landscape, and then brought in the road layer through Import > Geometry. I aligned the road layer to its correct position using the Transform tool as well as manual adjustments, and applied an asphalt material from the library for better visualization. Similarly, I imported the existing buildings along with the newly created building and applied appropriate materials to them. Next, I used Sculpt Terrain > Dig to carve a connection from the water canal inside the new building to the nearby waterbody, then smoothed the edges and added some trees near the new building. Finally, I clicked Media > Video in the bottom panel, set up multiple camera angles to showcase the 3D model, and exported the final video.
 
 - **What did you struggle with, and how did you solve it?**
+
 Setting up the video in Twinmotion was initially challenging because finding the right camera angles and pacing to clearly showcase both the new building. I feel this is a trial and error process. Similarly, I think if I use some external video editing softwares after exporting video from Twinmotion. This will help for create better motion video.
 
 - **How useful is it for your own digital twin? Will you use it in your final?**
+
 This workflow is really helpful for my digital twin because it brings all the separate map layers—like the terrain, roads, and buildings—together into one realistic 3D scene where I can actually see how new changes fit into the surroundings. I will definitely use it in my final project, especially Twinmotion's video motion tools and built-in material library.
 
 
