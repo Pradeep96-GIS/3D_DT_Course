@@ -30,8 +30,8 @@ The exercises count for 5% of the final grade (results 2% + reflection 3%). Comp
 
 **Result**
 
-![Exercise A1 result](figures\track-a\Ex1_Cropped_TIFF_R_34FN2.png)
-![Exercise A1 result](figures\track-a\Exercise_1_Buildings.obj)
+![Exercise A1 result_1](figures\track-a\Ex1_Cropped_TIFF_R_34FN2.png)
+![Exercise A1 result_2](figures\track-a\Exercise_1_Buildings.obj)
 
 _Optional: link to an output file or online result._
 
@@ -39,16 +39,17 @@ _Optional: link to an output file or online result._
 
 - **What did you do?**
 
-_For this exercise, I downloaded the DSM GeoTIFF data from the AHN website (https://www.ahn.nl/dataroom), which will be used for terrain creation. I then imported the GeoTIFF file into TerreSculptor, adjusted the terrain properties, and inverted the terrain because it interpreted higher elevation values as lower values and lower values as higher values. Therefore, I used Modify → Invert to represent the terrain correctly according to the DSM data. Next, I cropped the terrain based on the study area, changed its dimensions, and exported the cropped terrain DSM.
+For this exercise, I downloaded the DSM GeoTIFF data from the AHN website (https://www.ahn.nl/dataroom), which will be used for terrain creation. I then imported the GeoTIFF file into TerreSculptor, adjusted the terrain properties, and inverted the terrain because it interpreted higher elevation values as lower values and lower values as higher values. Therefore, I used Modify → Invert to represent the terrain correctly according to the DSM data. Next, I cropped the terrain based on the study area, changed its dimensions, and exported the cropped terrain DSM.
 
-Then, I downloaded the 3D building footprints from 3D BAG. I obtained two OBJ files covering the terrain area. I imported the LOD 2.2 (Level of Detail 2.2) 3D building models into Blender and joined the two files togetherI changed the median X, Y, and Z values to reposition the buildings from their original real-world coordinates (Dutch RD New coordinate system) to a local origin, making the model easier to visualise and manipulate in Blender. I also set the Z coordinate to 0 and adjusted the north orientation. Finally, I exported the model as an OBJ file._
+Then, I downloaded the 3D building footprints from 3D BAG. I obtained two OBJ files covering the terrain area. I imported the LOD 2.2 (Level of Detail 2.2) 3D building models into Blender and joined the two files togetherI changed the median X, Y, and Z values to reposition the buildings from their original real-world coordinates (Dutch RD New coordinate system) to a local origin, making the model easier to visualise and manipulate in Blender. I also set the Z coordinate to 0 and adjusted the north orientation. Finally, I exported the model as an OBJ file.
 
 - **What did you struggle with, and how did you solve it?**
-_ I did not face any major difficulties during this exercise. However, I initially encountered an issue when setting the median X, Y, and Z values to 0 in Blender. The changes did not work as expected, so I repeated the same steps, and it worked successfully the second time._
+
+I did not face any major difficulties during this exercise. However, I initially encountered an issue when setting the median X, Y, and Z values to 0 in Blender. The changes did not work as expected, so I repeated the same steps, and it worked successfully the second time.
 
 - **How useful is it for your own digital twin? Will you use it in your final?**
   
-_ Through this exercise, I gained an understanding of terrain creation using DSM data in TerreSculptor and the process of combining 3D building models based on the study area in Blender. In addition, I learned some basic 3D editing techniques and modelling operations. I will apply the knowledge and skills gained from this exercise to develop a digital twin of my study area, as it has provided me with a fundamental understanding of terrain generation, 3D building integration, and basic modelling workflows._
+Through this exercise, I gained an understanding of terrain creation using DSM data in TerreSculptor and the process of combining 3D building models based on the study area in Blender. In addition, I learned some basic 3D editing techniques and modelling operations. I will apply the knowledge and skills gained from this exercise to develop a digital twin of my study area, as it has provided me with a fundamental understanding of terrain generation, 3D building integration, and basic modelling workflows.
 
 
 ### Exercise A2: _02 QGIS to Blender_
