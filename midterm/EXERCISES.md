@@ -44,6 +44,7 @@ _For this exercise, I downloaded the DSM GeoTIFF data from the AHN website (http
 Then, I downloaded the 3D building footprints from 3D BAG. I obtained two OBJ files covering the terrain area. I imported the LOD 2.2 (Level of Detail 2.2) 3D building models into Blender and joined the two files togetherI changed the median X, Y, and Z values to reposition the buildings from their original real-world coordinates (Dutch RD New coordinate system) to a local origin, making the model easier to visualise and manipulate in Blender. I also set the Z coordinate to 0 and adjusted the north orientation. Finally, I exported the model as an OBJ file._
 
 - **What did you struggle with, and how did you solve it?**
+
 _ I did not face any major difficulties during this exercise. However, I initially encountered an issue when setting the median X, Y, and Z values to 0 in Blender. The changes did not work as expected, so I repeated the same steps, and it worked successfully the second time._
 
 - **How useful is it for your own digital twin? Will you use it in your final?**
