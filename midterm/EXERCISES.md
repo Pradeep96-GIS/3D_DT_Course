@@ -56,18 +56,28 @@ Through this exercise, I gained an understanding of terrain creation using DSM d
 
 **Result**
 
-![Exercise A2 result](figures/track-a/a2_result.png)
+![Exercise A2 result_1](figures/track-a/a2_result.png)
+![Exercise A2 result_2](figures/track-a/a2_Outcome.blend)
+
 
 _Optional: link to an output file or online result._
 
 **Reflection**
 
 - **What did you do?**
-  _Your answer here._
+
+For this exercise, I created shapefiles in QGIS to develop a new building terrain. First, I created a polygon and an inner buffer to represent the water space. I then intersected these two layers to create a building basement without the water area. Next, I drew new outlet layers to connect the water body inside the building and saved all the layers.
+I then imported the shapefiles into Blender one by one for further processing. In Edit Mode, I used the Merge by Distance tool to join overlapping vertices in the water body, as it consisted of two separate geometries. Next, using Face and Edge Select modes, I connected the opposite edges of the building layer to create faces. I then used Mesh → Knife Project to create the water passages beneath the building.
+Finally, I exported an OSM reference image as a PNG from QGIS and imported it into Blender. I scaled and positioned the image beneath the building and water layers, aligning it as closely as possible with the 3D model.
+
 - **What did you struggle with, and how did you solve it?**
-  _Your answer here._
+
+Initially, I faced some difficulties while connecting the edges and scaling and positioning the OSM layer. If the layer had been georeferenced, it would have been much easier to align it correctly. However, I adjusted the X, Y, and Z coordinates to position it beneath the building as accurately as possible.
+
 - **How useful is it for your own digital twin? Will you use it in your final?**
-  _Your answer here._
+
+This exercise helped me understand how to edit vertices, edges, and faces, create a 2D building basement, and generate new objects in Blender. It also helped me understand how to create a 3D building model from scratch when pre-existing 3D building data is not available. The knowledge and skills gained from this exercise will be useful for completing my final assignment.
+
 
 ### Exercise A3: _name of the exercise_
 
