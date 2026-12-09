@@ -79,56 +79,77 @@ Initially, I faced some difficulties while connecting the edges and scaling and 
 This exercise helped me understand how to edit vertices, edges, and faces, create a 2D building basement, and generate new objects in Blender. It also helped me understand how to create a 3D building model from scratch when pre-existing 3D building data is not available. The knowledge and skills gained from this exercise will be useful for completing my final assignment.
 
 
-### Exercise A3: _name of the exercise_
+### Exercise A3: _03 3D building in Blender_
 
 **Result**
 
-![Exercise A3 result](figures/track-a/a3_result.png)
+![Exercise A3 result_1](figures/track-a/a3_result_1.png)
+![Exercise A3 result_2](figures/track-a/a3_result_2.png)
 
 _Optional: link to an output file or online result._
 
 **Reflection**
 
 - **What did you do?**
-  _Your answer here._
-- **What did you struggle with, and how did you solve it?**
-  _Your answer here._
-- **How useful is it for your own digital twin? Will you use it in your final?**
-  _Your answer here._
 
-### Exercise A4: _name of the exercise_
+From this exercise, I learned about basic modelling tools like Subdivide, Extrude, Inset and Loop Cut. First, I pressed Tab to enter Edit Mode and selected faces to subdivide them. Similarly, I tried subdividing edges into smaller sections. Then, I used the Inset tool, which created a smaller face inside the selected face, and the Extrude tool to extend the selected faces. I also used the Bevel tool to create smooth edges.
+
+Further, I tried adding different colours using Material Properties by creating new materials and changing their base colours. Then, I selected the building, entered Edit Mode and selected all faces. I went to the UV Editing tab and selected UV → Smart UV Project. After clicking OK, Blender automatically created a 2D UV map of the building. This UV map is used to apply textures to the 3D model, so materials like bricks, glass and roof tiles can fit properly on the building surfaces. By using these different tools, I learned how to modify the building shape, add colours and prepare the model for texturing.
+After understanding these modelling tools, I imported my previous 2D building model into Blender. Using the Extrude tool, I created a four-storey building, and with Loop Cut, I divided the building into multiple sections. Then, I used the Inset tool to create window-like structures. Finally, I added different colours and materials to represent the glass, facade, roof and other parts of the building.
+
+- **What did you struggle with, and how did you solve it?**
+
+One difficulty I faced was using the Inset and Extrude tools correctly, as sometimes the faces were not selected properly, or the shape was not coming as expected. I also struggled with assigning different materials to specific parts of the building. To solve this, I practised selecting individual faces in Edit Mode and carefully used the Inset, Extrude and Assign tools.
+
+- **How useful is it for your own digital twin? Will you use it in your final?**
+
+I found this exercise helpful for improving my 3D modelling skills and developing the building model in more detail. I can use the knowledge from this exercise in my digital twin project to apply different colours and materials, making the building look more realistic and easier to understand.
+
+
+### Exercise A4: _04 OSM to 3D model_
 
 **Result**
 
-![Exercise A4 result](figures/track-a/a4_result.png)
+![Exercise A4 result_1](figures/track-a/a4_result_1.png)
 
 _Optional: link to an output file or online result._
 
 **Reflection**
 
 - **What did you do?**
-  _Your answer here._
-- **What did you struggle with, and how did you solve it?**
-  _Your answer here._
-- **How useful is it for your own digital twin? Will you use it in your final?**
-  _Your answer here._
 
-### Exercise A5: _name of the exercise_
+In this exercise, In QGIS I created a new shape file named as project boundary around the newly created building. Then using Quick OSM plugin I added OSM layers. I used expression editor to select roads and create a buffer based on the road type for better visualization. Then I make layers permanent and stored in a folder.
+
+Further one by one, I have imported buffered shape file (GIS -> Import -> Shapefile (.shp)). I using extrude gave some thickness to road. Then using Recalculate Outside to correct the direction of the faces (normals) and saved as .fbx file. 
+
+- **What did you struggle with, and how did you solve it?**
+
+Creating road buffers was the main difficulty I faced in this exercise. It was difficult to achieve the correct buffer size for different road types. Several time I tried to achieve perfect size to different road types. 
+
+- **How useful is it for your own digital twin? Will you use it in your final?**
+
+I feel it will help me understand to add roads s to the 3D building model. I can use this method in my final project to represent the surrounding road network with proper thickness and improve the overall visualization. 
+
+### Exercise A5: _ 05 Twinmotion_
 
 **Result**
 
-![Exercise A5 result](figures/track-a/a5_result.png)
+![Exercise A5 result](figures/track-a/a5_exercise_result.png)
+
 
 _Optional: link to an output file or online result._
 
 **Reflection**
 
 - **What did you do?**
-  _Your answer here._
+In Twinmotion, I imported the DSM terrain PNG file using Import > Landscape, and then brought in the road layer through Import > Geometry. I aligned the road layer to its correct position using the Transform tool as well as manual adjustments, and applied an asphalt material from the library for better visualization. Similarly, I imported the existing buildings along with the newly created building and applied appropriate materials to them. Next, I used Sculpt Terrain > Dig to carve a connection from the water canal inside the new building to the nearby waterbody, then smoothed the edges and added some trees near the new building. Finally, I clicked Media > Video in the bottom panel, set up multiple camera angles to showcase the 3D model, and exported the final video.
+
 - **What did you struggle with, and how did you solve it?**
-  _Your answer here._
+Setting up the video in Twinmotion was initially challenging because finding the right camera angles and pacing to clearly showcase both the new building. I feel this is a trial and error process. Similarly, I think if I use some external video editing softwares after exporting video from Twinmotion. This will help for create better motion video.
+
 - **How useful is it for your own digital twin? Will you use it in your final?**
-  _Your answer here._
+This workflow is really helpful for my digital twin because it brings all the separate map layers—like the terrain, roads, and buildings—together into one realistic 3D scene where I can actually see how new changes fit into the surroundings. I will definitely use it in my final project, especially Twinmotion's video motion tools and built-in material library.
+
 
 ---
 
