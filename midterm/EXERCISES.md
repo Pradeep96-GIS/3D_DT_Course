@@ -162,32 +162,67 @@ This workflow is really helpful for my digital twin because it brings all the se
 
 **Result**
 
-![Exercise B1 result](figures/track-b/b1_result.png)
+![Exercise B1 result](figures/track-b/B1_Results.jpeg)
+![Exercise B1 result](figures/track-b/3d_view_qgis_2.jpeg)
+
 
 _Optional: link to your code, an output file or an online result._
 
 **Reflection**
 
 - **What did you do?**
-  _Your answer here._
+
+First, I checked the Python environment to ensure that all the required packages were installed and functioning correctly. I also tested the connection to the PDOK API. As some libraries were missing, I used the Conda terminal to install the necessary packages: osmnx, requests, and pyogrio. After setting up the environment, I created a project named ‘twekkelerveld’ and set its coordinate reference system to RD New.
+
+I started by running `01_area.py`, which checks the availability of different service APIs and downloads the neighbourhood boundary using its BUURTCODE. By changing the buurtcode, the same script can be adapted for other neighbourhoods. It also creates an area manifest containing CBS statistics and the assumptions needed for the subsequent analysis. After running the script, the `area_manifest.json` file was generated, and I updated the PDOK licence information in the manifest.
+
+Next, I opened the `twin_twekkelerveld.gpkg` file in QGIS and loaded the neighbourhood boundary layer. I also installed the PDOK Services plugin and added the BRT Achtergrondkaart (standaard) as the background map.
+
+I then moved on to `02_buildings.py` and `twin_utils.py` and completed the three TODO sections. By reading the code descriptions and examining the scripts, I understood how the building data was processed. This included selecting buildings located within the neighbourhood boundary, removing the prefix from 3D BAG identifiers to match them with BAG building identifiers, and combining roof-part information into a single record for each building. This aggregation was necessary because 3D BAG contains information about individual roof parts rather than one record for each complete building. I also learned that `twin_utils.py` provides shared functions used throughout the project to organise folders, manage data downloads, access services, and process datasets. After running the scripts, I loaded the VBO points and buildings layers from the `twin_twekkelerveld.gpkg` file into QGIS.
+
+I then ran `03_energy.py`, which estimates building energy demand and rooftop solar potential using CBS statistics and data from the PVGIS API. For the ecology analysis, I ran `04_ecology.py` to estimate potential tree canopy cover. This involved subtracting the gap-filled DTM from the DSM to calculate the canopy height model (CHM), excluding building areas, and applying a minimum tree-height threshold of 3 m to identify potential tree canopy.
+
+Next, I ran the mobility script, which uses the OpenStreetMap API to identify bus stops and public EV charging points. It also calculates the distance from each building to the nearest facility. Finally, I ran `06_integrate.py` to bring together the building, energy, ecology, and mobility data and calculate a combined opportunity score for each building in Twekkelerveld.
+
+As a final step, I created a 3D visualisation in QGIS to explore the results spatially. The visualisation is included in the results section.
+
 - **What did you struggle with, and how did you solve it?**
-  _Your answer here._
+
+One of the main challenges I faced was that I did not have enough coding knowledge to fully understand the Python scripts. To overcome this, I referred to Exercise 8.a, which helped me understand the code and how different datasets and their metadata are used in the analysis. I also read the code descriptions and tried to understand each step before running it. This helped me gradually improve my understanding of the scripts and complete the exercise.
+
 - **How useful is it for your own digital twin? Will you use it in your final?**
-  _Your answer here._
+
+I am interested in studying heat vulnerability and the Urban Heat Island (UHI) effect to understand temperature variations between urban neighbourhoods. This exercise helped me understand how APIs work and how to access data through them. It also gave me a better understanding of project folder structures and how to integrate different datasets into a cross-domain digital twin.
+
+In the future, I am also thinking of including wind speed and other sensor-based parameters, along with relevant CBS statistics, to gain a better understanding of neighbourhood conditions. This exercise gave me useful ideas and a foundation for developing this type of analysis further.
+
 
 ### Exercise B2: Sensor data integration
 
 **Result**
 
-![Exercise B2 result](figures/track-b/b2_result.png)
+![Exercise B2 result](figures/track-b/B2_Results.png)
 
 _Optional: link to your code, an output file or an online result._
 
 **Reflection**
 
 - **What did you do?**
-  _Your answer here._
+
+For this exercise, I first visited the RIVM Samen Meten data portal to find out what environmental data was available, which sensors were being used, and where they were located. I was particularly interested in this topic because I think sensor data could be useful for my future research.
+
+To get started, I created the project folder, subfolders and files following the structure provided in the exercise. I then set up a basic FastAPI service and ran it locally using Uvicorn. After that, I created a simple HTML page and connected it to the FastAPI application so I could view it in my browser.
+
+Next, I accessed the RIVM API and identified the SMC_19460 sensor in Enschede. I checked its location and temperature data and looked at how the measurements could be retrieved through the API. I also created a config.json file containing the sensor ID, temperature datastream ID and data update settings. This file was used to prepare the backend for retrieving and checking the sensor data.
+
+I then replaced the temporary code in main.py with the full FastAPI backend, which connects to the RIVM API and retrieves and organises the temperature measurements. Once the backend was ready, I ran the server, checked whether the data was retrieved correctly, and compared the readings with the original RIVM data.
+
+After completing the backend, I replaced the basic HTML page with the digital twin webpage structure. I added sections showing the sensor information, temperature readings, location map and recent observations. I changed the color of the page. Finally, I ran the completed digital twin and checked that all the information was displayed correctly. I also compared the temperature readings with the original RIVM measurements to make sure the displayed data was consistent. A minor change is i used conda terminal to connect, run my portal instead of terminal in VS code. 
+
 - **What did you struggle with, and how did you solve it?**
-  _Your answer here._
+
+As I had limited experience working with sensor data and APIs, Different languages like  understanding the data structure and how to access the information was a challenge. I explored the RIVM data portal and followed the exercise instructions one by one.
+
 - **How useful is it for your own digital twin? Will you use it in your final?**
-  _Your answer here._
+
+This exercise is useful for my digital twin because sensor data can help me understand local environmental conditions in more detail. I am particularly interested in using temperature, air quality, and other environmental measurements to study differences between neighbourhoods in Urban Heat Island. I would like to explore the possibility of including RIVM sensor data in my final digital twin, depending on data availability and its relevance to my research.
